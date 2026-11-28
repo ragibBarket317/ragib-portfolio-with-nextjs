@@ -1,3 +1,5 @@
+import { AbstractShapes } from '@/components/AbstractShapes'
+import { About } from '@/components/About'
 import { Contact } from '@/components/Contact'
 import { Experience } from '@/components/Experience'
 import { Footer } from '@/components/Footer'
@@ -7,8 +9,10 @@ import { Skills } from '@/components/Skills'
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="relative min-h-screen overflow-x-clip">
+      <AbstractShapes />
       <Hero />
+      <About />
       <Skills />
       <Projects />
       <Experience />

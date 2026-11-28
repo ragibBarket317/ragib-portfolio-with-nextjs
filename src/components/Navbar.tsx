@@ -7,6 +7,7 @@ import Link from 'next/link'
 
 const navItems = [
   { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Resume', href: '#resume' },
@@ -16,89 +17,131 @@ const navItems = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [active, setActive] = useState('#home')
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setIsScrolled(window.scrollY > 16)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    // Active section = last one whose top has passed 35% of the viewport.
+    const updateActive = () => {
+      const line = window.innerHeight * 0.35
+      let current = navItems[0].href
+      for (const n of navItems) {
+        const el = document.querySelector(n.href)
+        if (el && el.getBoundingClientRect().top <= line) current = n.href
+      }
+      // At the very bottom, the last section wins even if it is short.
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4
+      ) {
+        current = navItems[navItems.length - 1].href
+      }
+      setActive(current)
+    }
+    updateActive()
+    window.addEventListener('scroll', updateActive, { passive: true })
+    window.addEventListener('resize', updateActive)
+    return () => {
+      window.removeEventListener('scroll', updateActive)
+      window.removeEventListener('resize', updateActive)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isOpen])
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-gray-900/90 backdrop-blur-md'
-          : 'bg-[#1A1A1A] lg:bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isScrolled || isOpen
+          ? 'border-b border-white/10 bg-[#07070b]/80 backdrop-blur-xl'
+          : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <nav className="container mx-auto">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex-shrink-0"
+      <nav className="container">
+        <div className="flex h-16 items-center justify-between">
+          <Link
+            href="#home"
+            onClick={() => setIsOpen(false)}
+            className="font-display text-lg font-bold tracking-tight"
           >
-            <Link href="#home" className="text-xl font-bold text-purple-500">
-              Ragib Barket
-            </Link>
-          </motion.div>
+            Ragib<span className="gradient-text">.</span>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="hidden md:flex md:items-center md:space-x-8"
-          >
+          {/* Desktop */}
+          <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 md:flex">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-gray-300 hover:text-purple-500 transition-colors px-3 py-2 text-sm font-medium"
+                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                  active === item.href
+                    ? 'bg-white/10 text-white'
+                    : 'text-gray-400 hover:text-white'
+                }`}
               >
                 {item.name}
               </Link>
             ))}
-          </motion.div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none"
-            >
-              {isOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>
           </div>
+
+          <a href="#contact" className="btn-primary hidden !py-2 md:inline-flex">
+            Hire me
+          </a>
+
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 md:hidden"
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile menu */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="md:hidden overflow-hidden"
+              transition={{ duration: 0.25 }}
+              className="overflow-hidden md:hidden"
             >
-              <div className="px-2 pt-2 pb-3 space-y-1">
+              <div className="space-y-1 pb-5 pt-2">
                 {navItems.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
+                    className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                      active === item.href
+                        ? 'bg-white/10 text-white'
+                        : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                    }`}
                   >
                     {item.name}
                   </Link>
                 ))}
+                <a
+                  href="#contact"
+                  onClick={() => setIsOpen(false)}
+                  className="btn-primary mt-3 w-full"
+                >
+                  Hire me
+                </a>
               </div>
             </motion.div>
           )}

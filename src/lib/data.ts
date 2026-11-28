@@ -1,43 +1,52 @@
 export const skills = {
+  languages: ['JavaScript (ES5/ES6+)', 'TypeScript', 'Python'],
   frontend: [
-    { name: 'HTML', icon: 'html5' },
-    { name: 'CSS', icon: 'css3' },
-    { name: 'Tailwind CSS', icon: 'css3' },
-    { name: 'JavaScript', icon: 'javascript' },
-    { name: 'React', icon: 'react' },
-    { name: 'Next.js', icon: 'nextjs' },
+    'HTML',
+    'CSS',
+    'Tailwind CSS',
+    'ShadCN',
+    'React.js',
+    'Next.js',
+    'Bootstrap',
+    'Redux Toolkit',
+    'Context API',
+    'TanStack Query',
   ],
-  backend: [
-    { name: 'Node.js', icon: 'nodejs' },
-    { name: 'Express', icon: 'express' },
-    { name: 'MongoDB', icon: 'mongodb' },
+  backend: ['Node.js', 'Express.js', 'RESTful APIs', 'JWT Authentication'],
+  database: ['MongoDB', 'MySQL'],
+  tools: [
+    'Git',
+    'GitHub',
+    'GitLab',
+    'Axios',
+    'Firebase',
+    'Zod',
+    'Framer Motion',
+    'NPM',
+    'Vite',
+    'JIRA',
+    'Agile/Scrum',
   ],
-  others: [
-    { name: 'Git', icon: 'git' },
-    { name: 'GitHub', icon: 'github' },
-    { name: 'Axios', icon: 'axios' },
-    { name: 'Firebase', icon: 'firebase' },
-    { name: 'Figma', icon: 'figma' },
-    { name: 'Vercel', icon: 'vercel' },
-  ],
+  'UI/UX': ['Figma', 'Responsive Design', 'SEO Optimization'],
+  'AI tools': ['ChatGPT', 'Claude AI', 'GitHub Copilot'],
 }
 
 export const projects = [
   {
     title: 'Cloth Store',
     description:
-      'The Cloth Store project is a full-stack web application designed to provide users with a seamless shopping experience.',
+      'Full stack e-commerce platform with secure payments (SSLCommerz, Cash on Delivery), a role-based admin dashboard for orders, products and users, order tracking and automated email notifications.',
     image: '/cloth_store.png',
-    tags: ['React', 'Node.js', 'Express.js', 'MongoDB'],
+    tags: ['React.js', 'Context API', 'Tailwind CSS', 'MongoDB', 'Express.js'],
     demoLink: 'https://cloth-store-smoky.vercel.app',
     sourceLink: 'https://github.com/ragibBarket317/cloth-store',
   },
   {
     title: 'Expense Tracker App',
     description:
-      'The Expense Tracker Application is a user-friendly web application designed to help users manage their budgets and track expenses effectively',
+      'Redux-powered expense tracking system with real-time summaries and analytics, full CRUD functionality and persistent database storage.',
     image: '/expense-tracker.png',
-    tags: ['Next.js', 'Redux', 'Node.js', 'Express.js', 'Mongodb'],
+    tags: ['Next.js', 'Redux Toolkit', 'Tailwind CSS', 'MongoDB', 'Express.js'],
     demoLink: 'https://expense-tracker-ecru-six.vercel.app',
     sourceLink:
       'https://github.com/ragibBarket317/expense-tracker-app-with-nextjs',
@@ -55,23 +64,43 @@ export const projects = [
 
 export const experiences = [
   {
-    title: 'Frontend Developer Intern',
-    company: 'Heydev',
-    duration: 'March 2022 – October 2022',
+    title: 'Associate Software Engineer',
+    company: 'Codemen Solutions Ltd, Dhaka',
+    duration: 'Mar 2026 – Present',
     description: [
-      'Developed responsive and interactive user interfaces using React.js, adhering to modern best practices and reusable component design.',
-      'Collaborated with designers and backend developers to create seamless RESTful API integrations.',
-      'Utilized React Router for navigation and dynamic routing across the application.',
+      'Developed frontend dashboards and HITL review workflows for a document processing platform, including audit logs, confidence scoring, usage tracking, and real-time data editing with API integration.',
+      'Developed server-side dashboards with filtering, pagination, debounced search, and CSV export capabilities.',
+      'Built a Node.js-based IoT telemetry pipeline for LoRa sensor data processing with cron jobs and state management.',
+      'Developed IoT monitoring dashboards with downtime analytics, interactive maps, and data export features using Next.js.',
     ],
   },
   {
-    title: 'Working For Freelance Project',
-    company: 'My Clinic - Dashboard',
-    duration: 'March 2024 - July 2024',
+    title: 'Software Engineer',
+    company: 'PharmAid-Rx, Gulshan 2, Dhaka',
+    duration: 'Sep 2025 – Feb 2026',
     description: [
-      'Designed and developed a user-friendly dashboard interface with advanced patient management features, including data visualization (charts) and export functionalities.',
-      'Built critical functionalities such as profile updates, document management, theme customization (dark mode, color options), and multi-language support.',
-      'Integrated REST APIs for seamless front-end and back-end communication.',
+      'Developed an inventory management system handling 22,000+ medicine records using React, Vite, and Tailwind CSS.',
+      'Built purchase, sales, POS, supplier, and stock management modules with REST API integration.',
+      'Developed analytics dashboards and a customer-facing e-commerce platform using Next.js with SSR, CSR, and SEO optimization.',
+    ],
+  },
+  {
+    title: 'Frontend Developer',
+    company: 'Codexlab BD, Mirpur 1, Dhaka',
+    duration: 'Feb 2025 – Aug 2025',
+    description: [
+      'Built a SaaS e-commerce platform using Next.js with reusable components and SSR/CSR/SSG rendering strategies.',
+      'Integrated REST APIs for product, user, and order management with optimized UX through caching and pagination.',
+      'Implemented analytics and conversion tracking using Google Analytics and Facebook Pixel.',
+    ],
+  },
+  {
+    title: 'Junior Frontend Developer',
+    company: 'AlignDots, Dhaka (Remote)',
+    duration: 'Jul 2024 – Jan 2025',
+    description: [
+      'Developed healthcare dashboards with responsive UI, data visualization, and export features.',
+      'Implemented theme customization, multilingual support, and REST API integrations.',
     ],
   },
 ]
@@ -79,10 +108,10 @@ export const experiences = [
 export const education = [
   {
     institution: 'Prime University',
-    degree: 'Bachelor of Science in Computer Science and Engineering',
-    duration: '2022 - Present',
+    degree: 'B.Sc. in Computer Science & Engineering',
+    duration: '2022 – 2026',
     content:
-      'I am pursuing a Bachelor of Science in Computer Science and Engineering at Prime University in Dhaka',
+      'Bachelor of Science in Computer Science and Engineering at Prime University, Dhaka.',
   },
   {
     institution: 'Lalmonirhat Govt. College',
